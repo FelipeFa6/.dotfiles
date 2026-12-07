@@ -1,0 +1,89 @@
+# w3m keymap  --  ~/.config/w3m/keymap
+# Atajos estilo vim. Las teclas no definidas aquí conservan el default de w3m.
+# IMPORTANTE: w3m no acepta comentarios al final de una línea de binding;
+# los comentarios deben ir en su propia línea.
+
+# ---------------------------------------------------------------------------
+# Movimiento (vim)
+# ---------------------------------------------------------------------------
+keymap j        MOVE_DOWN
+keymap k        MOVE_UP
+keymap h        MOVE_LEFT
+keymap l        MOVE_RIGHT
+keymap 0        LINE_BEGIN
+keymap \^       LINE_BEGIN
+keymap $        LINE_END
+
+keymap g        BEGIN
+keymap G        END
+keymap M-g      GOTO_LINE
+
+# neovim C-e: scroll de la vista una línea hacia abajo (el cursor mantiene su línea)
+keymap C-e      UP
+# neovim C-y: scroll de la vista una línea hacia arriba
+keymap C-y      DOWN
+
+keymap C-d      NEXT_HALF_PAGE
+keymap C-u      PREV_HALF_PAGE
+keymap d        NEXT_HALF_PAGE
+keymap u        PREV_HALF_PAGE
+
+keymap C-f      NEXT_PAGE
+keymap C-b      PREV_PAGE
+keymap SPC      NEXT_PAGE
+keymap b        PREV_PAGE
+
+# ---------------------------------------------------------------------------
+# Enlaces: la clave para no recorrer líneas de texto una por una
+# ---------------------------------------------------------------------------
+# siguiente enlace (salta todo el texto)
+keymap TAB      NEXT_LINK
+# enlace anterior
+keymap M-TAB    PREV_LINK
+# Shift-Tab
+keymap M-[Z     PREV_LINK
+
+# menú con todos los enlaces -> elegir y seguir
+keymap f        LIST_MENU
+# menú para llevar el cursor a un enlace
+keymap F        MOVE_LIST_MENU
+# página con todas las URLs referenciadas
+keymap L        LIST
+
+# seguir enlace bajo el cursor
+keymap C-j      GOTO_LINK
+keymap C-m      GOTO_LINK
+# abrir enlace en pestaña nueva
+keymap C-t      TAB_LINK
+
+# Saltar directo al enlace número N (descomenta y pon display_link_number 1)
+#keymap e       LINK_N
+
+# ---------------------------------------------------------------------------
+# Búsqueda
+# ---------------------------------------------------------------------------
+keymap /        SEARCH
+keymap ?        SEARCH_BACK
+keymap n        SEARCH_NEXT
+keymap N        SEARCH_PREV
+keymap C-s      ISEARCH
+keymap C-r      ISEARCH_BACK
+
+# ---------------------------------------------------------------------------
+# Varios
+# ---------------------------------------------------------------------------
+keymap R        RELOAD
+keymap r        RELOAD
+keymap B        BACK
+
+# atrás sin cerrar la página (permite adelante)
+keymap C-h      PREV
+# avanzar a la página siguiente (historial)
+keymap C-l      NEXT
+
+keymap H        HELP
+keymap o        OPTIONS
+# ver URL del enlace bajo el cursor
+keymap P        PEEK_LINK
+keymap q        QUIT
+keymap Q        EXIT

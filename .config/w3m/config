@@ -1,0 +1,67 @@
+# w3m config  --  ~/.config/w3m/config
+# Activado con:  export W3M_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/w3m"
+# Todo (config, keymap, historial, bookmarks, cookies) vive en este directorio.
+
+# ---------------------------------------------------------------------------
+# Cookies: no procesar, no aceptar, no avisar
+# ---------------------------------------------------------------------------
+use_cookie 0
+accept_cookie 0
+show_cookie 0
+
+# ---------------------------------------------------------------------------
+# Sin renderizado gráfico: sin imágenes, sin frames automáticos ni meta-refresh
+# ---------------------------------------------------------------------------
+display_image 0
+auto_image 0
+ext_image_viewer 0
+frame 0
+meta_refresh 0
+display_link 0
+
+# ---------------------------------------------------------------------------
+# Legibilidad: estructura y texto donde antes había "huecos" de JS/imágenes
+# ---------------------------------------------------------------------------
+graphic_char 0             # sin bordes especiales (DEC graphics)
+ignore_null_img_alt 1      # si una imagen no tiene ALT, usa el texto del enlace
+pseudo_inlines 1           # mostrar pseudo-ALT de imágenes inline
+alt_entity 1               # entidades HTML -> equivalente ASCII
+fold_textarea 1            # pliega líneas de <textarea>
+
+# ---------------------------------------------------------------------------
+# Menos interrupciones
+# ---------------------------------------------------------------------------
+confirm_qq 0
+message_delay 1
+use_mouse 0
+target_self 1
+open_tab_blank 0
+open_tab_dl_list 0
+
+# ---------------------------------------------------------------------------
+# Páginas con JavaScript: w3m NO ejecuta JS.
+# Escape nativo con los atajos ya definidos: 'M' abre el documento actual en un
+# navegador gráfico y 'M-M' abre el enlace bajo el cursor.
+# ---------------------------------------------------------------------------
+extbrowser firefox
+extbrowser2 chromium
+
+# ---------------------------------------------------------------------------
+# Búsqueda y navegación (teclas en ~/.config/w3m/keymap)
+# ---------------------------------------------------------------------------
+vi_prec_num 1          # prefijos numéricos tipo vim: 10j, 3C-f, etc.
+wrap_search 1
+ignorecase_search 1
+smartcase_search 1
+use_history 1
+save_hist 1
+history 2000
+auto_detect 1
+
+# ---------------------------------------------------------------------------
+# Presentación
+# ---------------------------------------------------------------------------
+color 1
+show_lnum 0
+display_lineinfo 0
+display_link_number 0  # pon 1 si quieres ver [1], [2], ... junto a los enlaces

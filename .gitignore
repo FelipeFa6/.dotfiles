@@ -1,0 +1,11 @@
+# Datos locales que no deben versionarse
+.config/w3m/history
+
+# Cache y runtime
+.cache/
+.local/.dotfiles/
+.local/state/
+.local/share/
+
+# Claves y datos sensibles
+.ssh/

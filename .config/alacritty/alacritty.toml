@@ -1,0 +1,13 @@
+[font]
+size = 11.0
+
+[font.normal]
+family = "monospace"
+
+[font.bold]
+family = "monospace"
+style = "Bold"
+
+[font.italic]
+family = "monospace"
+style = "Italic"
