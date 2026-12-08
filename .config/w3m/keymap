@@ -56,9 +56,6 @@ keymap C-m      GOTO_LINK
 # abrir enlace en pestaña nueva
 keymap C-t      TAB_LINK
 
-# Saltar directo al enlace número N (descomenta y pon display_link_number 1)
-#keymap e       LINK_N
-
 # ---------------------------------------------------------------------------
 # Búsqueda
 # ---------------------------------------------------------------------------
