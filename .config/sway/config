@@ -247,6 +247,8 @@ bar {
 
     # When the status_command prints a new line to stdout, swaybar updates.
     # The default just shows the current date and time.
+    # i3status (CPU, RAM, discos, red, temperatura, volumen, batería, hora)
+    # + "ahora suena" (playerctl). Config: ~/.config/i3status/config
     status_command ~/.config/sway/scripts/status.sh
     tray_padding 2
 

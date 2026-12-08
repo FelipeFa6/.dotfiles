@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# Show the DeepSeek API account balance.
+#
+# The key is read from OpenCode's credential store (mode 0600) or from
+# DEEPSEEK_API_KEY, and is passed to curl on stdin, so it never appears in
+# argv, shell history, or a plaintext env file. Never hardcode/export the key.
+#
+# Note: DeepSeek's public API only exposes account balance, not a spend history.
+#
+# Usage:
+#   deepseek-usage   # print balance and show a desktop notification
+set -euo pipefail
+
+# Read the key from OpenCode's credential store, falling back to the env var.
+get_key() {
+    local db="${XDG_DATA_HOME:-$HOME/.local/share}/opencode/opencode.db"
+    local key=""
+
+    if command -v sqlite3 >/dev/null 2>&1 && [[ -r "$db" ]]; then
+        key=$(sqlite3 -readonly "$db" \
+            "select value from credential
+             where integration_id = 'deepseek' and active = 1
+             order by time_updated desc limit 1;" 2>/dev/null \
+            | jq -r '.key // empty' 2>/dev/null || true)
+    fi
+
+    [[ -n "$key" ]] || key="${DEEPSEEK_API_KEY:-}"
+    printf '%s' "$key"
+}
+
+# Fetch the raw balance response; sets BALANCE_BODY and BALANCE_CODE.
+fetch_balance() {
+    local key="$1"
+    local resp
+
+    resp=$(printf 'header = "Authorization: Bearer %s"\n' "$key" \
+        | curl -sS --max-time 20 -K - -w '\n%{http_code}' \
+            -H 'Accept: application/json' \
+            https://api.deepseek.com/user/balance)
+
+    BALANCE_BODY=${resp%$'\n'*}
+    BALANCE_CODE=${resp##*$'\n'}
+}
+
+# Turn the JSON body into human-readable text.
+format_balance() {
+    local body="$1"
+
+    if command -v jq >/dev/null 2>&1; then
+        printf '%s\n' "$body" | jq -r '
+            "DeepSeek API balance",
+            "  available: \(.is_available)",
+            (.balance_infos[]
+                | "  \(.currency): total \(.total_balance)"
+                  + " (granted \(.granted_balance), topped up \(.topped_up_balance))")
+        '
+    else
+        printf '%s\n' "$body"
+    fi
+}
+
+# Show a desktop notification.
+notify_user() {
+    local out="$1"
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send -a DeepSeek -i dialog-password "DeepSeek API balance" "$out" || true
+    fi
+}
+
+main() {
+    local key
+    key=$(get_key)
+    if [[ -z "$key" ]]; then
+        printf 'deepseek-usage: no DeepSeek API key found\n' >&2
+        exit 1
+    fi
+
+    fetch_balance "$key"
+    unset key
+
+    if [[ "$BALANCE_CODE" != "200" ]]; then
+        printf 'error: HTTP %s\n%s\n' "$BALANCE_CODE" "$BALANCE_BODY" >&2
+        exit 1
+    fi
+
+    local out
+    out=$(format_balance "$BALANCE_BODY")
+
+    notify_user "$out"
+    printf '%s\n' "$out"
+}
+
+main "$@"
