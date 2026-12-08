@@ -30,6 +30,15 @@ default_floating_border pixel 2
 # El script permite pasar otro directorio: random-wallpaper.sh /ruta/a/fondos
 exec_always ~/.local/bin/random-wallpaper.sh
 
+### Input configuration
+#
+# Touchpad: scroll natural (el contenido sigue a los dedos)
+input type:touchpad {
+    natural_scroll enabled
+    tap enabled
+    tap_button_map lrm
+}
+
 ### Key bindings
 #
 # Basics:
@@ -106,6 +115,10 @@ exec_always ~/.local/bin/random-wallpaper.sh
     bindsym $mod+Shift+8 move container to workspace number 8
     bindsym $mod+Shift+9 move container to workspace number 9
     bindsym $mod+Shift+0 move container to workspace number 10
+
+    # Gestos del touchpad: 3 dedos a izquierda/derecha para cambiar workspace
+    bindgesture swipe:3:right workspace prev
+    bindgesture swipe:3:left workspace next
 #
 # Layout stuff:
 #
