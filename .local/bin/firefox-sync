@@ -2,8 +2,9 @@
 # firefox-sync — link the dotfiles-managed Firefox config into a profile.
 #
 # Symlinks:
-#   $SRC/user.js   -> <profile>/user.js
-#   $SRC/chrome/   -> <profile>/chrome
+#   $SRC/user.js          -> <profile>/user.js
+#   $SRC/chrome/          -> <profile>/chrome
+#   $SRC/extensions/*.xpi -> <profile>/extensions/<id>.xpi
 #
 # With no argument it targets the profile Firefox will open by default
 # (installs.ini, then profiles.ini, then the only profile on disk).
@@ -65,7 +66,7 @@ only_profile() {
 }
 
 if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
-  sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'
   exit 0
 fi
 
@@ -97,6 +98,28 @@ link() {
 printf 'firefox-sync: target profile %s\n' "$DIR"
 link "$SRC/user.js" "$DIR/user.js"
 link "$SRC/chrome"  "$DIR/chrome"
+
+# Extensions: link tracked XPIs into the profile. user.js sets
+# extensions.autoDisableScopes=0 so Firefox enables them on first run. A real
+# (non-symlink) file is replaced only when it is byte-identical to the repo
+# copy, so a newer version installed by Firefox is never downgraded.
+if [ -d "$SRC/extensions" ]; then
+  mkdir -p "$DIR/extensions"
+  for src in "$SRC"/extensions/*.xpi; do
+    [ -e "$src" ] || continue
+    dst="$DIR/extensions/$(basename "$src")"
+    if [ -e "$dst" ] && [ ! -L "$dst" ]; then
+      if cmp -s "$src" "$dst"; then
+        rm -f "$dst"
+      else
+        printf 'firefox-sync: %s differs from the repo copy; left untouched\n' "$dst" >&2
+        continue
+      fi
+    fi
+    ln -sfn "$src" "$dst"
+    printf '  %s -> %s\n' "$dst" "$src"
+  done
+fi
 
 if pgrep -x firefox >/dev/null 2>&1; then
   printf 'firefox-sync: Firefox is running — restart it to apply user.js\n'

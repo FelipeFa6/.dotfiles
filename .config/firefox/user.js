@@ -59,3 +59,10 @@ user_pref("browser.download.folderList", 2);
 // --- Translations -----------------------------------------------------------
 user_pref("browser.translations.automaticallyPopup", false);
 user_pref("browser.translations.neverTranslateLanguages", "es");
+
+// --- Add-ons ----------------------------------------------------------------
+// Allow extensions copied/linked into <profile>/extensions/ by firefox-sync to
+// be enabled automatically on first run. Without this, Firefox detects them but
+// leaves them disabled as "sideloaded". Only affects the profile scope; add-ons
+// you install from AMO are unaffected.
+user_pref("extensions.autoDisableScopes", 0);

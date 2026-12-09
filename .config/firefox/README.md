@@ -10,6 +10,9 @@ tracked directly).
 ├── chrome/
 │   ├── userChrome.css         # browser UI styling
 │   └── userContent.css        # web page styling
+├── extensions/                # signed XPIs, linked into the profile
+│   ├── uBlock0@raymondhill.net.xpi
+│   └── vim-vixen@i-beam.org.xpi
 └── policies.example.json      # optional, system-wide enforcement (needs root)
 .local/bin/firefox-sync        # linker script
 ```
@@ -22,6 +25,26 @@ firefox-sync "Some.Profile"   # link into a specific profile name or path
 ```
 
 Update `user.js`, run `firefox-sync`, restart Firefox. Nothing else to copy.
+
+## Add-ons
+
+Tracked in the profile, no root needed:
+
+- Put signed `.xpi` files in `extensions/`, named `<addon-id>.xpi` (the ID is
+  shown in `about:addons` or in the addons.mozilla.org URL).
+- `firefox-sync` symlinks each XPI into `<profile>/extensions/`.
+- `user.js` sets `extensions.autoDisableScopes` to `0`; without it Firefox
+  detects sideloaded XPIs but leaves them disabled.
+- To add/update one: download the XPI, drop it here, run `firefox-sync`,
+  restart Firefox. Firefox still updates it from AMO on its own; the sync never
+  replaces a newer profile copy with an older repo copy.
+- Add-on settings/data live in `storage/` and are not tracked, and
+  `extensions.webextensions.uuids` is per-install. Reconfigure those manually
+  (or export the add-on's settings) on a new machine.
+- For non-removable, auto-installed add-ons, use `policies.example.json`.
+
+Do not track `extensions.json`, `addonStartup.json.lz4`, or the profile's
+`extensions/` directory itself — Firefox rewrites them.
 
 ## Where things live
 
@@ -39,7 +62,8 @@ Update `user.js`, run `firefox-sync`, restart Firefox. Nothing else to copy.
   machine/version-sensitive entries — check them after an upgrade.
 - Not tracked on purpose: `places.sqlite` (bookmarks/history), `cookies.sqlite`,
   `logins.db`, `key4.db`/`cert9.db`, `storage/`, `sessionstore-backups/`,
-  `xulstore.json` (window geometry), `times.json`, `extensions/`.
+  `xulstore.json` (window geometry), `times.json`, `extensions.json`,
+  `addonStartup.json.lz4`.
 
 ## Enforcing config / auto-installing extensions
 
