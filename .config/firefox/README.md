@@ -1,6 +1,6 @@
 # Firefox dotfiles
 
-Antes de usar el script, instala las extensiones desde `about:addons`.
+Antes de usar el script, instala las extensiones. 
 Luego corre el script para sincronizar el perfil de Firefox:
 
     ~/.local/bin/firefox-sync
