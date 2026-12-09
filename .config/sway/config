@@ -6,6 +6,7 @@ set $up k
 set $right l
 set $term alacritty
 set $menu wmenu-run
+set $browser firefox
 
 ### Apariencia
 # Master siempre a la izquierda, aunque la pantalla sea vertical
@@ -41,6 +42,7 @@ input type:touchpad {
 bindsym $mod+Return exec $term
 bindsym $mod+Shift+c kill
 bindsym $mod+Shift+Return exec $menu
+bindsym $mod+Shift+b exec $browser
 floating_modifier $mod normal
 bindsym $mod+Shift+r reload
 bindsym $mod+Shift+q exit
