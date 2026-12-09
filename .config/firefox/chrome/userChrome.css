@@ -6,25 +6,25 @@
 	   ============================================= */
 
 	/* --- Rosé Pine --- */
-	--tab-active-bg-color: #2a283e;
-	--tab-inactive-bg-color: #908caa;
-	--tab-active-fg-fallback-color: #e0def4;
-	--tab-inactive-fg-fallback-color: #393552;
-	--tab-hover-bg-color: #56526e;
-	--urlbar-focused-bg-color: #eee;
-	--urlbar-not-focused-bg-color: #eee;
-	--sidebar-bg-color: #222;
-	--toolbar-bgcolor: #222 !important;
-	--sidebar-content-bg: #1e1e1e;
-	--tab-number-bg: #f6c177;
-	--tab-number-fg: #000;
-	--urlbar-text-color: #1a1a1a;
-	--toolbar-text-color: #e0def4;
-	--panel-text-color: #e0def4;
-	--urlbar-row-hover-bg: #ddd;
-	--urlbar-row-hover-fg: #000;
-	--menuitem-hover-bg: #ddd;
-	--menuitem-hover-fg: #000;
+	/* --tab-active-bg-color: #2a283e; */
+	/* --tab-inactive-bg-color: #908caa; */
+	/* --tab-active-fg-fallback-color: #e0def4; */
+	/* --tab-inactive-fg-fallback-color: #393552; */
+	/* --tab-hover-bg-color: #56526e; */
+	/* --urlbar-focused-bg-color: #eee; */
+	/* --urlbar-not-focused-bg-color: #eee; */
+	/* --sidebar-bg-color: #222; */
+	/* --toolbar-bgcolor: #222 !important; */
+	/* --sidebar-content-bg: #1e1e1e; */
+	/* --tab-number-bg: #f6c177; */
+	/* --tab-number-fg: #000; */
+	/* --urlbar-text-color: #1a1a1a; */
+	/* --toolbar-text-color: #e0def4; */
+	/* --panel-text-color: #e0def4; */
+	/* --urlbar-row-hover-bg: #ddd; */
+	/* --urlbar-row-hover-fg: #000; */
+	/* --menuitem-hover-bg: #ddd; */
+	/* --menuitem-hover-fg: #000; */
 
     /* --- Rosé Pine Dawn --- */
     /*
@@ -49,28 +49,47 @@
     --menuitem-hover-fg: #575279;
     */
 
+    /* --- Monochrome Light --- */
+    --tab-active-bg-color: #e6e6e6;
+    --tab-inactive-bg-color: #c8c8c8;
+    --tab-active-fg-fallback-color: #101010;
+    --tab-inactive-fg-fallback-color: #4f4f4f;
+    --tab-hover-bg-color: #d8d8d8;
+    --urlbar-focused-bg-color: #ffffff;
+    --urlbar-not-focused-bg-color: #ededed;
+    --sidebar-bg-color: #f5f5f5;
+    --toolbar-bgcolor: #f5f5f5 !important;
+    --sidebar-content-bg: #ffffff;
+    --tab-number-bg: #2f2f2f;
+    --tab-number-fg: #f5f5f5;
+    --urlbar-text-color: #1a1a1a;
+    --toolbar-text-color: #1a1a1a;
+    --panel-text-color: #1a1a1a;
+    --urlbar-row-hover-bg: #cfcfcf;
+    --urlbar-row-hover-fg: #000000;
+    --menuitem-hover-bg: #cfcfcf;
+    --menuitem-hover-fg: #000000;
+
     /* --- Monochrome Dark (default) --- */
-    /*
-    --tab-active-bg-color: #2f2f2f;
-    --tab-inactive-bg-color: #4f4f4f;
-    --tab-active-fg-fallback-color: #ffffff;
-    --tab-inactive-fg-fallback-color: #bdbdbd;
-    --tab-hover-bg-color: #404040;
-    --urlbar-focused-bg-color: #181818;
-    --urlbar-not-focused-bg-color: #252525;
-    --sidebar-bg-color: #101010;
-    --toolbar-bgcolor: #101010 !important;
-    --sidebar-content-bg: #1a1a1a;
-    --tab-number-bg: #d0d0d0;
-    --tab-number-fg: #101010;
-    --urlbar-text-color: #e0e0e0;
-    --toolbar-text-color: #e0e0e0;
-    --panel-text-color: #e0e0e0;
-    --urlbar-row-hover-bg: #3a3a3a;
-    --urlbar-row-hover-fg: #ffffff;
-    --menuitem-hover-bg: #3a3a3a;
-    --menuitem-hover-fg: #ffffff;
-    */
+    /* --tab-active-bg-color: #2f2f2f; */
+    /* --tab-inactive-bg-color: #4f4f4f; */
+    /* --tab-active-fg-fallback-color: #ffffff; */
+    /* --tab-inactive-fg-fallback-color: #bdbdbd; */
+    /* --tab-hover-bg-color: #404040; */
+    /* --urlbar-focused-bg-color: #181818; */
+    /* --urlbar-not-focused-bg-color: #252525; */
+    /* --sidebar-bg-color: #101010; */
+    /* --toolbar-bgcolor: #101010 !important; */
+    /* --sidebar-content-bg: #1a1a1a; */
+    /* --tab-number-bg: #d0d0d0; */
+    /* --tab-number-fg: #101010; */
+    /* --urlbar-text-color: #e0e0e0; */
+    /* --toolbar-text-color: #e0e0e0; */
+    /* --panel-text-color: #e0e0e0; */
+    /* --urlbar-row-hover-bg: #3a3a3a; */
+    /* --urlbar-row-hover-fg: #ffffff; */
+    /* --menuitem-hover-bg: #3a3a3a; */
+    /* --menuitem-hover-fg: #ffffff; */
 
 	/* --- Catppuccin Mocha --- */
 	/* 
