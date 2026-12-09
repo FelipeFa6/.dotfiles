@@ -1,0 +1,9 @@
+/*
+ * userContent.css — styling applied to web pages and internal pages.
+ * Loaded from the profile's chrome/ directory (symlinked from dotfiles).
+ *
+ * Example:
+ *   @-moz-document domain("example.com") {
+ *     body { font-family: sans-serif !important; }
+ *   }
+ */

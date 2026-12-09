@@ -1,0 +1,7 @@
+/*
+ * userChrome.css — styling of the browser UI itself.
+ * Loaded because user.js sets toolkit.legacyUserProfileCustomizations.stylesheets.
+ *
+ * Keep rules minimal; Firefox UI internals change between releases.
+ * Put page-level (website) styling in userContent.css instead.
+ */

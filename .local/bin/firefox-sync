@@ -1,0 +1,103 @@
+#!/bin/sh
+# firefox-sync — link the dotfiles-managed Firefox config into a profile.
+#
+# Symlinks:
+#   $SRC/user.js   -> <profile>/user.js
+#   $SRC/chrome/   -> <profile>/chrome
+#
+# With no argument it targets the profile Firefox will open by default
+# (installs.ini, then profiles.ini, then the only profile on disk).
+# Otherwise pass a profile directory name or an absolute path.
+#
+# Safe to run repeatedly. Restart Firefox for pref changes to take effect.
+
+set -eu
+
+SRC="${FIREFOX_DOTFILES_DIR:-$HOME/.config/firefox}"
+ROOT="${FIREFOX_PROFILE_ROOT:-$HOME/.config/mozilla/firefox}"
+
+die() { printf 'firefox-sync: %s\n' "$*" >&2; exit 1; }
+
+abspath() {
+  case "$1" in
+    /*) printf '%s' "$1" ;;
+    *)  printf '%s/%s' "$ROOT" "$1" ;;
+  esac
+}
+
+from_installs() {
+  [ -f "$ROOT/installs.ini" ] || return 1
+  p=$(awk '
+    /^Default=/ { sub(/^Default=/, ""); print; exit }
+  ' "$ROOT/installs.ini")
+  [ -n "$p" ] || return 1
+  abspath "$p"
+}
+
+from_profiles() {
+  [ -f "$ROOT/profiles.ini" ] || return 1
+  awk -v root="$ROOT" '
+    function flush() {
+      if (inprof && def && path != "") {
+        print (isrel == 0 ? path : root "/" path)
+        done = 1
+        exit
+      }
+    }
+    /^\[/ {
+      flush()
+      inprof = ($0 ~ /^\[Profile/)
+      def = 0; isrel = 1; path = ""
+      next
+    }
+    inprof && /^Path=/        { path = substr($0, 6); next }
+    inprof && /^IsRelative=/  { isrel = substr($0, 12); next }
+    inprof && /^Default=1$/   { def = 1; next }
+    END { if (!done) flush() }
+  ' "$ROOT/profiles.ini"
+}
+
+only_profile() {
+  set -- "$ROOT"/*/prefs.js
+  [ -f "$1" ] || return 1
+  [ -f "${2:-}" ] && return 1
+  dirname "$1"
+}
+
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'
+  exit 0
+fi
+
+[ -d "$SRC" ] || die "source dir not found: $SRC"
+
+if [ $# -gt 0 ]; then
+  DIR=$(abspath "$1")
+else
+  DIR=$(from_installs || from_profiles || only_profile) \
+    || die "could not determine the active profile under $ROOT"
+fi
+
+[ -d "$DIR" ] || die "profile dir not found: $DIR"
+
+mkdir -p "$SRC/chrome"
+
+link() {
+  src=$1 dst=$2
+  if [ -e "$dst" ] && [ ! -L "$dst" ]; then
+    printf 'firefox-sync: %s exists and is not a symlink; left untouched\n' "$dst" >&2
+    [ -d "$dst" ] && return 0
+    mv "$dst" "$dst.pre-sync.bak"
+    printf 'firefox-sync: backed it up to %s\n' "$dst.pre-sync.bak" >&2
+  fi
+  ln -sfn "$src" "$dst"
+  printf '  %s -> %s\n' "$dst" "$src"
+}
+
+printf 'firefox-sync: target profile %s\n' "$DIR"
+link "$SRC/user.js" "$DIR/user.js"
+link "$SRC/chrome"  "$DIR/chrome"
+
+if pgrep -x firefox >/dev/null 2>&1; then
+  printf 'firefox-sync: Firefox is running — restart it to apply user.js\n'
+fi
